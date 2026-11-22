@@ -45,7 +45,7 @@ def hacher_mot_de_passe(mot_de_passe, sel=None):
 
 def verifier_mot_de_passe(mot_de_passe, hash_stocke, sel_stocke):
     """Vrai si le hash et le mot de passe correspondent"""
-    nouveau_hash, _ = hacher_mot_de_passe(mot_de_passe=, bytes.fromhex(sel_stocke))
+    nouveau_hash, _ = hacher_mot_de_passe(mot_de_passe, bytes.fromhex(sel_stocke))
     return hmac.compare_digest(nouveau_hash, hash_stocke)
 
 

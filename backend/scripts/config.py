@@ -4,3 +4,4 @@ DUREE_VALIDITE_JOURS = 90
 ITERATIONS_HASH = 600_000
 CARACTERES_SPECIAUX = "!@#$%&*?-_"
 CHEMIN_BASE = "hopital.db"
+PROFILS = ["super_admin", "admin_regional", "medecin", "patient"]

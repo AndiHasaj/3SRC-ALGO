@@ -7,6 +7,7 @@ import sqlite3
 
 import config
 
+CHAMPS_MODIFIABLES = ("prenom", "nom", "profil", "region", "actif")
 
 def connecter():
     """Ouvre la connexion à la base SQLite."""
@@ -95,3 +96,37 @@ def lister_utilisateurs():
            FROM utilisateurs ORDER BY login"""
     )
     return [dict(ligne) for ligne in lignes]
+
+
+def rechercher_utilisateurs(texte):
+    """Utilisateurs dont le login, le prénom ou le nom contient du texte"""
+    motif = "%" + texte + "%"
+    lignes = executer(
+        """SELECT id, login, prenom, nom, profil, region, actif, date_expiration
+        FROM utilisateurs
+        WHERE login LIKE ? OR prenom LIKE ? OR nom LIKE ?
+        ORDER BY login""",
+        (motif, motif, motif),
+    )
+    return [dict(ligne) for ligne in lignes]
+
+
+    def modifier_champ(login, champ, valeur):
+        """Modifie une colonne autorisée. Renvoie False si le champ est refusé"""
+        #Un nom de colonne ne peut pas être un paramètre "?"
+        #parsé dans une liste blanche avant de l'injecter dans la requête
+        if champ not in CHAMPS_MODIFIABLES:
+            return False
+        executer(f"UPDATE utilisateurs SET {champ} = ? WHERE login = ?",
+                (valeur, login))
+        return True
+
+
+def supprimer_utilisateur(login):
+    """Supprime l'utilisateur et ses appartenances aux groupes"""
+    executer(
+        """DELETE FROM appartenances
+        WHERE id_utilisateur = (SELECT id FROM utilisateurs WHERE login = ?)""",
+        (login,),
+    )
+    executer ("DELETE FROM utilisateurs WHERE login = ?", (login,))

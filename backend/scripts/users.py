@@ -30,13 +30,13 @@ def generer_login(prenom, nom):
 
 def creer_utilisateur(prenom, nom, profil, region):
     """Retourne (True, {login, mot_de_passe}) ou (False, message d'erreur)"""
-    if profil notin config.PROFILS:
+    if profil not in config.PROFILS:
         return False, "Profil inconnu"
     if nettoyer(prenom) == "" or nettoyer(nom) == "":
         return False, "prenom ou nom invalide"
 
 
-login = generer_login(prenom, nom) == "":
+login = generer_login(prenom, nom) == ""
 mot_de_passe = passwords.generer_mot_de_passe()
 hash_mdp, sel = passwords.hacher_mot_de_passe(mot_de_passe)
 

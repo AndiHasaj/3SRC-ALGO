@@ -20,7 +20,7 @@ def connecter(login, mot_de_passe):
         return False, "compte désactivé"
     if passwords.est_expire(utilisateur["date_expiration"]):
         return False, "Mot de passe expiré"
-    if utilisateur["profil"] not in config.PROFILS_ADMIN
+    if utilisateur["profil"] not in config.PROFILS_ADMIN:
         return False, "Accès réservé aux admins"
 
     echecs.pop(login, None)

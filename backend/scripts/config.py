@@ -5,3 +5,4 @@ ITERATIONS_HASH = 600_000
 CARACTERES_SPECIAUX = "!@#$%&*?-_"
 CHEMIN_BASE = "hopital.db"
 PROFILS = ["super_admin", "admin_regional", "medecin", "patient"]
+MAX_TENTATIVES = 3

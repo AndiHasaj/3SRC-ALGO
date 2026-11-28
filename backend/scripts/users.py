@@ -78,3 +78,15 @@ def lister_utilisateurs():
 def rechercher_utilisateurs(texte):
     """Cherche le contenu texte dans le login, le prénom ou le nom"""
     return database.rechercher_utilisateurs(texte.strip())
+
+
+def initialiser():
+    """Crée les tables et le super_admin au tout premier lancement,
+    retourne {loogin, mot_de_passe si le super_admin vient d'être crée sinon None}"""
+    database.creer_tables()
+    if database.lister_utilisateurs():
+        return None
+    ok, resultat = creer_utilisateur("Super", "Admin", "super_admin", "Paris")
+    if ok:
+        return resultat
+    return None

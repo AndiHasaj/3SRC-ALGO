@@ -130,3 +130,7 @@ def supprimer_utilisateur(login):
         (login,),
     )
     executer ("DELETE FROM utilisateurs WHERE login = ?", (login,))
+
+
+    ###JE SUIS PAS SURE DE LA SUITE
+    

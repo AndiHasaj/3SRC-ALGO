@@ -133,4 +133,82 @@ def supprimer_utilisateur(login):
 
 
     ###JE SUIS PAS SURE DE LA SUITE
+def ajouter_groupe(nom, droits):
+    """Insère un groupe. Retourne False si le nom existe déjà."""
+    try:
+        executer("INSERT INTO groupes (nom, droits) VALUES (?, ?)", (nom, droits))
+        return True
+    except sqlite3.IntegrityError:
+        return False
+
+
+def chercher_groupe(nom):
+    """Retourne le groupe (dictionnaire) ou None."""
+    lignes = executer("SELECT * FROM groupes WHERE nom = ?", (nom,))
+    if lignes:
+        return dict(lignes[0])
+    return None
+
+
+def lister_groupes():
+    lignes = executer("SELECT id, nom, droits FROM groupes ORDER BY nom")
+    return [dict(ligne) for ligne in lignes]
+
+
+def supprimer_groupe(nom):
+    """Supprime le groupe et ses appartenances."""
+    executer(
+        """DELETE FROM appartenances
+           WHERE id_groupe = (SELECT id FROM groupes WHERE nom = ?)""",
+        (nom,),
+    )
+    executer("DELETE FROM groupes WHERE nom = ?", (nom,))
+
+
+def ajouter_membre(login, nom_groupe):
+    """Ajoute un utilisateur à un groupe. Retourne False s'il en est déjà membre."""
+    try:
+        executer(
+            """INSERT INTO appartenances (id_utilisateur, id_groupe)
+               SELECT u.id, g.id FROM utilisateurs u, groupes g
+               WHERE u.login = ? AND g.nom = ?""",
+            (login, nom_groupe),
+        )
+        return True
+    except sqlite3.IntegrityError:
+        return False
+
+
+def retirer_membre(login, nom_groupe):
+    executer(
+        """DELETE FROM appartenances
+           WHERE id_utilisateur = (SELECT id FROM utilisateurs WHERE login = ?)
+           AND id_groupe = (SELECT id FROM groupes WHERE nom = ?)""",
+        (login, nom_groupe),
+    )
+
+
+def lister_membres(nom_groupe):
+    lignes = executer(
+        """SELECT u.id, u.login, u.prenom, u.nom, u.profil, u.region,
+                  u.actif, u.date_expiration
+           FROM utilisateurs u
+           JOIN appartenances a ON a.id_utilisateur = u.id
+           JOIN groupes g ON g.id = a.id_groupe
+           WHERE g.nom = ? ORDER BY u.login""",
+        (nom_groupe,),
+    )
+    return [dict(ligne) for ligne in lignes]
+
+
+def lister_groupes_utilisateur(login):
+    lignes = executer(
+        """SELECT g.nom, g.droits
+           FROM groupes g
+           JOIN appartenances a ON a.id_groupe = g.id
+           JOIN utilisateurs u ON u.id = a.id_utilisateur
+           WHERE u.login = ?""",
+        (login,),
+    )
+    return [dict(ligne) for ligne in lignes]
     

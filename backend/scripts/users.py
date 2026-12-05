@@ -36,12 +36,12 @@ def creer_utilisateur(prenom, nom, profil, region):
         return False, "prenom ou nom invalide"
 
 
-login = generer_login(prenom, nom) == ""
-mot_de_passe = passwords.generer_mot_de_passe()
-hash_mdp, sel = passwords.hacher_mot_de_passe(mot_de_passe)
+    login = generer_login(prenom, nom) == ""
+    mot_de_passe = passwords.generer_mot_de_passe()
+    hash_mdp, sel = passwords.hacher_mot_de_passe(mot_de_passe)
 
 
-ajoute = database.ajouter_utilisateur(
+    ajoute = database.ajouter_utilisateur(
     login, prenom.strip(), nom.strip(), hash_mdp, sel,
     date.today().isoformat(), passwords.calculer_expiration(),
     profil, region,

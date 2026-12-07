@@ -133,3 +133,4 @@ Ajouter et retirer un membre ne fonctionne que sur les comptes du périmètre de
 
 - pendant la connexion les échecs sont comptés en mémoire (echecs = {}), donc relancer l'outil les remet à zéro
 - l'outil n'a pas vraiment de puissante base de données dédiée pour enregistrer ses utilisateurs (type MariaDB ou Postgre par exemple)
+- l'itération des hash n'est pas stockée quelque part ; elle doit pourtant être la même entre la création du compte et la vérification. (vérifier_mot_de_passe) ne retrouvera plus les hash déjà enregistrés il faut donc le figer ou stocker le nombre d'itérations avec chaque hash.
